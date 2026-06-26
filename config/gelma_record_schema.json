@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProcessBio GelMA formulation record",
+  "type": "object",
+  "required": ["article", "formulation_id", "components", "fabrication", "test", "outcome", "provenance"],
+  "properties": {
+    "article": {
+      "type": "object",
+      "required": ["doi", "title"],
+      "properties": {
+        "doi": {"type": ["string", "null"]},
+        "pmid": {"type": ["string", "null"]},
+        "pmcid": {"type": ["string", "null"]},
+        "title": {"type": "string"},
+        "year": {"type": ["integer", "null"]},
+        "license": {"type": ["string", "null"]},
+        "access_route": {"enum": ["europe_pmc_oa", "publisher_tdm_api", "repository", "manual_lawful_access"]}
+      }
+    },
+    "formulation_id": {"type": "string"},
+    "components": {
+      "type": "object",
+      "properties": {
+        "gelma_concentration_percent_wv": {"type": ["number", "null"]},
+        "gelma_degree_of_methacrylation_percent": {"type": ["number", "null"]},
+        "gelatin_source": {"type": ["string", "null"]},
+        "photoinitiator": {"type": ["string", "null"]},
+        "photoinitiator_concentration_percent_wv": {"type": ["number", "null"]},
+        "additional_components": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "fabrication": {
+      "type": "object",
+      "properties": {
+        "solvent_or_buffer": {"type": ["string", "null"]},
+        "mixing_temperature_c": {"type": ["number", "null"]},
+        "light_wavelength_nm": {"type": ["number", "null"]},
+        "light_intensity_mw_cm2": {"type": ["number", "null"]},
+        "exposure_time_s": {"type": ["number", "null"]},
+        "sample_geometry": {"type": ["string", "null"]},
+        "sample_thickness_mm": {"type": ["number", "null"]}
+      }
+    },
+    "test": {
+      "type": "object",
+      "properties": {
+        "property_name": {"type": "string"},
+        "method": {"type": ["string", "null"]},
+        "temperature_c": {"type": ["number", "null"]},
+        "strain_rate": {"type": ["number", "null"]},
+        "frequency_hz": {"type": ["number", "null"]},
+        "strain_percent": {"type": ["number", "null"]},
+        "hydration_state": {"type": ["string", "null"]}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {"type": "number"},
+        "unit": {"type": "string"},
+        "normalized_value": {"type": ["number", "null"]},
+        "normalized_unit": {"type": ["string", "null"]},
+        "error_value": {"type": ["number", "null"]},
+        "error_type": {"type": ["string", "null"]},
+        "n": {"type": ["integer", "null"]}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_location", "verification_status"],
+      "properties": {
+        "source_location": {"type": "string"},
+        "section": {"type": ["string", "null"]},
+        "table_id": {"type": ["string", "null"]},
+        "evidence_hash": {"type": ["string", "null"]},
+        "extraction_method": {"enum": ["manual", "rule_based", "llm", "hybrid"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "verification_status": {"enum": ["unverified", "single_verified", "double_verified", "adjudicated"]}
+      }
+    }
+  }
+}

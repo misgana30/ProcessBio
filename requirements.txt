@@ -1,0 +1,9 @@
+requests>=2.32
+pandas>=2.2
+lxml>=5.2
+beautifulsoup4>=4.12
+pydantic>=2.7
+jsonschema>=4.22
+scikit-learn>=1.5
+numpy>=1.26
+tqdm>=4.66

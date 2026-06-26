@@ -1,0 +1,36 @@
+# Data files (per repository rule: no PDFs, full text, figures, long quotations)
+data/raw_metadata/
+data/fulltext_xml/
+data/extractions/
+data/evaluation/
+
+# Keep annotations (these are the gold standard)
+# data/annotations/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.tox/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Zip files
+*.zip
+
+# Environment
+.env
+*.key

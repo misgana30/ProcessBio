@@ -1,0 +1,18 @@
+Europe PMC pilot search query
+
+Core query:
+("gelatin methacryloyl" OR "gelatin methacrylate" OR GelMA)
+AND
+(hydrogel OR scaffold)
+AND
+("compressive modulus" OR "compression modulus" OR "storage modulus" OR swelling)
+AND
+OPEN_ACCESS:Y
+AND
+HAS_FT:Y
+
+Suggested year window for pilot:
+FIRST_PDATE:[2018-01-01 TO 2026-12-31]
+
+Screening note:
+Europe PMC may expand synonyms. Review false positives manually.
